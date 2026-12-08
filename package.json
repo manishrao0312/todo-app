@@ -1,0 +1,17 @@
+{
+  "name": "todo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple Todo app: Express + Node backend, TypeScript frontend",
+  "scripts": {
+    "build": "tsc -p client",
+    "start": "npm run build && node server/index.js",
+    "watch": "tsc -p client --watch"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
