@@ -7,15 +7,42 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main>
-    <h1>Todo App</h1>
+  <main class="card">
+    <header>
+      <div>
+        <h1>My Tasks</h1>
+        <p id="today" class="muted"></p>
+      </div>
+      <div class="progress" title="Completed">
+        <span id="progress-text">0%</span>
+      </div>
+    </header>
+
+    <div class="progress-track"><div id="progress-bar"></div></div>
+
     <form id="todo-form">
-      <input id="todo-input" type="text" placeholder="What needs doing?" autocomplete="off" />
-      <button type="submit">Add</button>
+      <input id="todo-input" type="text" placeholder="Add a task… (press / to focus)" autocomplete="off" maxlength="200" />
+      <button type="submit" class="primary">Add</button>
     </form>
+
+    <nav class="filters">
+      <button type="button" data-filter="all">All <span class="count">0</span></button>
+      <button type="button" data-filter="active">Active <span class="count">0</span></button>
+      <button type="button" data-filter="completed">Completed <span class="count">0</span></button>
+    </nav>
+
     <ul id="todo-list"></ul>
-    <p id="counter"></p>
+
+    <footer>
+      <span id="counter" class="muted"></span>
+      <button type="button" id="clear-completed" class="link">Clear completed</button>
+    </footer>
   </main>
+
+  <p class="hint muted">Double-click a task to edit it · Enter to save · Esc to cancel</p>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
   <script type="module" src="dist/main.js"></script>
 </body>
 </html>

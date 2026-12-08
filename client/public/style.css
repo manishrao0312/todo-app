@@ -1,49 +1,324 @@
+:root {
+  --bg: #eef1f6;
+  --card: #ffffff;
+  --text: #1c2230;
+  --muted: #7a8396;
+  --border: #e5e8ef;
+  --hover: #f5f7fb;
+  --accent: #5b5bd6;
+  --accent-hover: #4a4ac4;
+  --accent-soft: #ececfb;
+  --danger: #d64545;
+  --danger-soft: #fdecec;
+  --success: #2f9e6e;
+  --shadow: 0 10px 30px rgba(28, 34, 48, 0.08), 0 2px 6px rgba(28, 34, 48, 0.04);
+  --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1218;
+    --card: #181c25;
+    --text: #e6e9f0;
+    --muted: #8b93a6;
+    --border: #262b37;
+    --hover: #1e2330;
+    --accent: #7c7cf0;
+    --accent-hover: #9090f5;
+    --accent-soft: #24243d;
+    --danger: #ef6b6b;
+    --danger-soft: #3a1f24;
+    --success: #4cc38a;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+}
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  background: #f4f5f7;
-  color: #222;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
   display: flex;
-  justify-content: center;
-  padding: 48px 16px;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 16px;
 }
-main {
+
+.card {
   width: 100%;
-  max-width: 440px;
-  background: #fff;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  max-width: 520px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
 }
-h1 { margin-top: 0; }
+
+.muted { color: var(--muted); }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+h1 { margin: 0; font-size: 1.75rem; letter-spacing: -0.02em; }
+header p { margin: 4px 0 0; font-size: 0.9rem; }
+
+.progress {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  margin: 18px 0 22px;
+  overflow: hidden;
+}
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+/* ---------- Form ---------- */
 form { display: flex; gap: 8px; }
 form input {
   flex: 1;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 1rem;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
+form input:focus,
+.edit:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 button {
-  padding: 10px 16px;
+  font: inherit;
   border: none;
-  border-radius: 6px;
-  background: #3b6fe0;
-  color: #fff;
   cursor: pointer;
+  background: none;
+  color: inherit;
 }
-button:hover { background: #2d58b8; }
-ul { list-style: none; padding: 0; margin: 20px 0 8px; }
-li {
+.primary {
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s;
+}
+.primary:hover { background: var(--accent-hover); }
+.primary:active { transform: scale(0.97); }
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  gap: 4px;
+  margin: 20px 0 8px;
+  padding: 4px;
+  background: var(--hover);
+  border-radius: 10px;
+}
+.filters button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+.filters button:hover { color: var(--text); }
+.filters button.active {
+  background: var(--card);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 4px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background: var(--border);
+}
+.filters button.active .count { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- List ---------- */
+ul { list-style: none; padding: 0; margin: 0; }
+
+.item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 0;
-  border-bottom: 1px solid #eee;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  animation: enter 0.2s ease;
 }
-li span { flex: 1; }
-li.done span { text-decoration: line-through; color: #999; }
-li button { background: transparent; color: #c33; padding: 4px 8px; }
-li button:hover { background: #fdecec; }
-#counter { color: #777; font-size: 0.9rem; }
+.item:hover { background: var(--hover); }
+.item + .item { margin-top: 2px; }
+
+.check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.check:hover { border-color: var(--accent); }
+.check svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.done .check { background: var(--success); border-color: var(--success); }
+.done .check svg { opacity: 1; transform: scale(1); }
+
+.title {
+  flex: 1;
+  word-break: break-word;
+  cursor: text;
+  transition: color 0.2s;
+}
+.done .title { color: var(--muted); text-decoration: line-through; }
+
+.edit {
+  flex: 1;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  outline: none;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.item:hover .actions,
+.item:focus-within .actions { opacity: 1; }
+
+.icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.icon:hover { background: var(--accent-soft); color: var(--accent); }
+.icon.danger:hover { background: var(--danger-soft); color: var(--danger); }
+.icon svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 0;
+}
+
+.skeleton {
+  height: 42px;
+  background: linear-gradient(90deg, var(--hover), var(--border), var(--hover));
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+.leaving { animation: leave 0.2s ease forwards; }
+
+/* ---------- Footer ---------- */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.link { color: var(--muted); padding: 4px 6px; border-radius: 6px; }
+.link:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
+.link:disabled { opacity: 0.4; cursor: default; }
+
+.hint { font-size: 0.8rem; margin-top: 16px; }
+
+/* ---------- Toast ---------- */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--card);
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.shake { animation: shake 0.3s; border-color: var(--danger) !important; }
+
+/* ---------- Animations ---------- */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes leave {
+  to { opacity: 0; transform: translateX(16px); }
+}
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@media (max-width: 480px) {
+  body { padding: 24px 12px; }
+  .card { padding: 20px; }
+  .actions { opacity: 1; }
+}
